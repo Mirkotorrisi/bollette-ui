@@ -70,6 +70,7 @@ export const Leagues = () => {
         <span className="flex gap-2">
           <input
             className="social__input uppercase"
+            aria-label="Invite code"
             placeholder="Invite code"
             value={joinCode}
             onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
@@ -85,42 +86,48 @@ export const Leagues = () => {
           className="form flex flex-col p-8 gap-3 w-full max-w-md"
           onSubmit={handleSubmit(onCreate)}
         >
-          <label className="form__label">League name</label>
+          <label className="form__label" htmlFor="lg-name">League name</label>
           <input
-            className="form__input px-2 py-2"
+            id="lg-name"
+            className="form__input"
             placeholder="Amici del bar"
             {...register("name", { required: true, minLength: 3 })}
           />
-          <label className="form__label">Initial budget (credits for everyone)</label>
+          <label className="form__label" htmlFor="lg-budget">Initial budget (credits for everyone)</label>
           <input
-            className="form__input px-2 py-2"
+            id="lg-budget"
+            className="form__input"
             type="number"
             min={10}
             defaultValue={1000}
             {...register("initial_budget", { required: true, min: 10 })}
           />
-          <label className="form__label">Bets allowed from</label>
+          <label className="form__label" htmlFor="lg-start">Bets allowed from</label>
           <input
-            className="form__input px-2 py-2"
+            id="lg-start"
+            className="form__input"
             type="datetime-local"
             defaultValue={defaultStart}
             {...register("starts_at", { required: true })}
           />
-          <label className="form__label">Until</label>
+          <label className="form__label" htmlFor="lg-end">Until</label>
           <input
-            className="form__input px-2 py-2"
+            id="lg-end"
+            className="form__input"
             type="datetime-local"
             defaultValue={defaultEnd}
             {...register("ends_at", { required: true })}
           />
           <label className="form__label">Budget reset</label>
-          <select className="form__input px-2 py-2" {...register("reset_rule")}>
+          <select className="form__input" {...register("reset_rule")}>
             <option value="none">Never (single competition)</option>
             <option value="daily">Every day</option>
             <option value="weekly">Every week (matchday mode)</option>
             <option value="monthly">Every month</option>
           </select>
-          <input className="form__submit p-3 mt-2" type="submit" value="Create" />
+          <button className="btn btn--primary btn--block mt-2" type="submit">
+            Create
+          </button>
         </form>
       )}
 

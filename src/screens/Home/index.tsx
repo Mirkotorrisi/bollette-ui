@@ -14,20 +14,20 @@ export const Home = () => {
   );
 
   return (
-    <section className="w-full py-16 flex lg:px-8">
-      <div className="bet_component w-full grid grid-cols-12 relative">
+    <div className="board">
+      <aside className="board__side">
+        <LeagueMenu
+          leagues={leagues}
+          setChampionship={setChampionship}
+          championship={championship}
+        />
+        <Ranking />
+      </aside>
+      <div className="board__main">
         <BetAssistant />
-        <div className="flex flex-col col-span-2 w-full lg:w-auto relative">
-          <LeagueMenu
-            leagues={leagues}
-            setChampionship={setChampionship}
-            championship={championship}
-          />
-          <Ranking />
-        </div>
         <Table championship={championship} />
-        <Checkout />
       </div>
-    </section>
+      <Checkout />
+    </div>
   );
 };

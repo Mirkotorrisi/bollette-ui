@@ -1,66 +1,35 @@
-.lds-ring {
-  display: inline-block;
+.loader {
   position: fixed;
-  top: 50vh;
-  left: 50vw;
-  &__first {
-    box-sizing: border-box;
-    display: block;
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    margin: 8px;
-    border: 8px solid rgb(232, 141, 44);
-    border-radius: 50%;
-    animation: lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
-    border-color: var(--primary-accent) transparent transparent transparent;
-  }
-  &__second {
-    box-sizing: border-box;
-    display: block;
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    margin: 8px;
-    border: 8px solid rgb(232, 141, 44);
-    border-radius: 50%;
-    animation: lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
-    animation-delay: -0.45s;
-    border-color: var(--primary-accent) transparent transparent transparent;
-  }
-  &__third {
-    box-sizing: border-box;
-    display: block;
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    margin: 8px;
-    border: 8px solid rgb(232, 141, 44);
-    border-radius: 50%;
-    animation: lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
-    animation-delay: -0.3s;
-    border-color: var(--primary-accent) transparent transparent transparent;
-  }
-  &__fourth {
-    box-sizing: border-box;
-    display: block;
-    position: absolute;
-    width: 100px;
-    height: 100px;
-    margin: 8px;
-    border: 8px solid rgb(232, 141, 44);
-    border-radius: 50%;
-    animation: lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
-    animation-delay: -0.15s;
-    border-color: var(--primary-accent) transparent transparent transparent;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: color-mix(in oklab, var(--background) 60%, transparent);
+  pointer-events: none;
+}
+.spinner {
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.spinner--sm {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+  border-color: color-mix(in oklab, currentColor 30%, transparent);
+  border-top-color: currentColor;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
-
-@keyframes lds-ring {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
   }
 }

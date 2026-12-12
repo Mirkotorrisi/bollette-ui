@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { useSelector } from "react-redux";
+import { Segmented } from "../../../components/ui/Segmented";
 import { BET_MODE } from "../../../consts/social";
 import { useBetContexts } from "../../../hooks/useBetContexts";
 import useCheckout from "../../../hooks/useCheckout";
@@ -38,134 +39,156 @@ export const Checkout = () => {
     if (!stillThere) dispatch(setBetContext(GLOBAL_CONTEXT));
   }, [contexts, context, dispatch]);
 
-  if (!ticket?.length) return null;
+  const count = ticket?.length ?? 0;
+  const potential = multiplier ? (sum * multiplier).toFixed(2) : "0.00";
 
   return (
-    <section
-      className={`checkout__container fixed lg:static flex-col col-span-3 ${
-        showTotalContainer ? "top-20" : "-bottom-1/2"
-      } `}
+    <aside
+      className={`slip card${count ? "" : " slip--empty"}${
+        showTotalContainer ? " is-open" : ""
+      }`}
+      aria-labelledby="slip-title"
     >
-      <p className="mb-4 checkout__title hidden lg:block">Your ticket</p>
-      <div className="checkout w-screen lg:w-auto p-8">
+      <header className="slip__head">
+        <h2 id="slip-title" className="section-title">
+          Your ticket
+        </h2>
+        <span className="chip chip--accent">
+          {count} {count === 1 ? "pick" : "picks"}
+        </span>
         <button
-          className="flex justify-between mb-4 w-full lg:hidden checkout__show-btn"
+          type="button"
+          className="slip__toggle"
+          aria-expanded={showTotalContainer}
+          aria-controls="slip-body"
           onClick={() => setShowTotalContainer(!showTotalContainer)}
-          style={{
-            animation: `superglow ${ticket.length}s`,
-          }}
         >
-          Checkout
+          <span>{multiplier ? `${multiplier.toFixed(2)} odds` : "Open"}</span>
           <i
-            className={`fas fa-${showTotalContainer ? "times" : "chevron-up"}`}
+            className={`fas fa-chevron-${showTotalContainer ? "down" : "up"}`}
+            aria-hidden="true"
           ></i>
+          <span className="sr-only">{showTotalContainer ? "Hide ticket" : "Show ticket"}</span>
         </button>
-        {ticket?.map((bet, index) => (
-          <CheckoutItem bet={bet} index={index} key={bet.id} />
-        ))}
-        <div className="flex flex-col">
-          {ticket.length ? (
-            <button
-              className="checkout__footer__empty mb-4 mt-2"
-              onClick={() => dispatch(clearTicket())}
-            >
-              Empty your ticket
-            </button>
-          ) : (
-            <p>You have placed no bets yet!</p>
-          )}
-          {oddsChanged ? (
-            <div className="odds_changed p-2">
-              <p>Some odds are changed! </p>
-              <p>Check your ticket and submit it again</p>
-            </div>
-          ) : null}
+      </header>
 
-          {user.id && contexts.length > 1 ? (
-            <label className="checkout__context mt-4 flex flex-col gap-1">
-              <span className="checkout__context__label">Play in</span>
-              <select
-                className="checkout__context__select p-2"
-                value={`${context.mode}:${context.contextId ?? ""}`}
-                onChange={(e) => {
-                  const [mode, id] = e.target.value.split(":");
-                  const next = contexts.find(
-                    (c) =>
-                      c.mode === mode &&
-                      String(c.contextId ?? "") === id
-                  );
-                  dispatch(setBetContext(next ?? GLOBAL_CONTEXT));
-                }}
-              >
-                {contexts.map((c) => (
-                  <option
-                    key={`${c.mode}:${c.contextId ?? ""}`}
-                    value={`${c.mode}:${c.contextId ?? ""}`}
-                  >
-                    {c.mode === BET_MODE.GLOBAL
-                      ? c.label
-                      : `${c.mode === BET_MODE.LEAGUE ? "League" : "Survivor"}: ${c.label}`}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ) : null}
-
-          {isSurvivor ? (
-            <p className={`checkout__survivor-hint mt-2 ${belowMinOdd ? "odds_changed p-2" : ""}`}>
-              Survivor pick: one ticket for this round, min total odd{" "}
-              <b>{context.minOdd}</b>. No credits are staked.
-            </p>
-          ) : null}
-
-          <div className={`flex mt-4 ${isSurvivor ? "hidden" : ""}`}>
-            {BET_IMPORTS.map((number) => (
-              <button
-                className={`mr-2 px-2 table__header__button${
-                  sum === number ? "--focused" : ""
-                }`}
-                onClick={() => setSum(number)}
-                key={number}
-              >
-                {number} $
-              </button>
+      <div className="slip__body" id="slip-body">
+        {count ? (
+          <ul className="slip__list">
+            {ticket.map((bet) => (
+              <CheckoutItem bet={bet} key={bet.id} />
             ))}
-          </div>
-          <span className="flex">
-            {!isSurvivor && (
-              <input
-                className="checkout__footer__input  p-4 mt-2"
-                type="number"
-                min="2"
-                value={sum}
-                onChange={(e) => setSum(+e.target.value)}
-              />
+          </ul>
+        ) : (
+          <p className="slip__empty muted">
+            Pick an odd on the board to start a ticket.
+          </p>
+        )}
+
+        {count ? (
+          <div className="slip__form">
+            {oddsChanged ? (
+              <p className="notice notice--warn" role="alert">
+                <i className="fas fa-exclamation-circle" aria-hidden="true"></i>
+                <span>Some odds changed. Check your picks and place the ticket again.</span>
+              </p>
+            ) : null}
+
+            {user.id && contexts.length > 1 ? (
+              <div className="field">
+                <label className="field__label" htmlFor="slip-context">
+                  Play in
+                </label>
+                <select
+                  id="slip-context"
+                  className="input"
+                  value={`${context.mode}:${context.contextId ?? ""}`}
+                  onChange={(e) => {
+                    const [mode, id] = e.target.value.split(":");
+                    const next = contexts.find(
+                      (c) => c.mode === mode && String(c.contextId ?? "") === id
+                    );
+                    dispatch(setBetContext(next ?? GLOBAL_CONTEXT));
+                  }}
+                >
+                  {contexts.map((c) => (
+                    <option
+                      key={`${c.mode}:${c.contextId ?? ""}`}
+                      value={`${c.mode}:${c.contextId ?? ""}`}
+                    >
+                      {c.mode === BET_MODE.GLOBAL
+                        ? c.label
+                        : `${c.mode === BET_MODE.LEAGUE ? "League" : "Survivor"}: ${c.label}`}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : null}
+
+            {isSurvivor ? (
+              <p className={`notice${belowMinOdd ? " notice--warn" : ""}`}>
+                <i className="fas fa-shield-alt" aria-hidden="true"></i>
+                <span>
+                  Survivor pick: one ticket this round, total odds at least{" "}
+                  <b>{context.minOdd}</b>. No credits staked.
+                </span>
+              </p>
+            ) : (
+              <div className="field">
+                <span className="field__label" id="slip-stake-label">
+                  Stake
+                </span>
+                <div className="slip__stake">
+                  <Segmented
+                    label="Quick stake"
+                    options={BET_IMPORTS.map((n) => ({ value: n, label: `${n}` }))}
+                    value={sum}
+                    onChange={setSum}
+                  />
+                  <input
+                    className="input slip__amount"
+                    type="number"
+                    inputMode="decimal"
+                    min="2"
+                    aria-labelledby="slip-stake-label"
+                    value={sum}
+                    onChange={(e) => setSum(+e.target.value)}
+                  />
+                </div>
+              </div>
             )}
+
+            <dl className="slip__totals">
+              <div>
+                <dt>Total odds</dt>
+                <dd>{multiplier ? multiplier.toFixed(2) : "—"}</dd>
+              </div>
+              {!isSurvivor && (
+                <div className="slip__win">
+                  <dt>Potential win</dt>
+                  <dd>{potential} $</dd>
+                </div>
+              )}
+            </dl>
+
             <button
-              className={`checkout__footer__submit flex-grow p-4 mt-2 ${
-                isSurvivor ? "checkout__footer__submit--full" : ""
-              }`}
+              type="button"
+              className="btn btn--primary btn--lg btn--block"
               onClick={() => handleSubmit()}
               disabled={belowMinOdd}
             >
-              {isSurvivor ? "Lock pick" : "Submit"}
+              {isSurvivor ? "Lock survivor pick" : `Place ticket · ${sum} $`}
             </button>
-          </span>
-
-          {multiplier ? (
-            <>
-              <p className="checkout__multiplier mt-8 flex justify-between">
-                Multiplier <span>{multiplier.toFixed(2) || 0}</span>
-              </p>
-              {!isSurvivor && (
-                <p className="checkout__max_win flex justify-between">
-                  Max win <span>{(sum * multiplier).toFixed(2)} $</span>
-                </p>
-              )}
-            </>
-          ) : null}
-        </div>
+            <button
+              type="button"
+              className="btn btn--ghost btn--sm slip__clear"
+              onClick={() => dispatch(clearTicket())}
+            >
+              Clear ticket
+            </button>
+          </div>
+        ) : null}
       </div>
-    </section>
+    </aside>
   );
 };

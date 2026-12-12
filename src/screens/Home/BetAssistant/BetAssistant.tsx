@@ -4,46 +4,54 @@ import { Loader } from "../../../components/Loader";
 import useBetAssistant from "../../../hooks/useBetAssistant";
 
 const BetAssistant = () => {
-  const { handleChange, handleSubmit, handleEnter, message, input, isLoading } =
+  const { handleChange, handleSubmit, message, input, isLoading } =
     useBetAssistant();
   return (
-    <div className="col-span-12 px-2 my-20 flex flex-col items-start gap-2 ">
-      <h2 className="text-4xl warning">AI Powered Bet Assistant</h2>
-      <p>
-        Place your bets effortlessly by chatting with us, just like you would
-        with a real betting operator.
-      </p>
-      <p>
-        Note that it could take a while to load, as it's powered by a real AI.
-        And of course, it could make mistakes, especially regarding the desired
-        result.
-      </p>
-      <p>When your bet is ready, try to ask AI to checkout your ticket.</p>
-      <p>
-        If you want to know more about how I built this assistant, click{" "}
-        <Link to={"/credits#bet-assistant"} className="underline">
-          here
-        </Link>
-      </p>
-      <input
-        type="text"
-        placeholder="Place your bet here..."
-        className="border px-4 py-2 rounded-lg mt-4 w-full max-w-lg"
-        onKeyUp={(e) => handleEnter(e)}
-        value={input}
-        onChange={handleChange}
-      />
-      <div className="flex gap-4 items-center">
-        <button
-          className="checkout__footer__submit rounded px-2 py-1"
-          onClick={handleSubmit}
-        >
-          Submit
-        </button>
-        {isLoading && <Loader isSmall />}
+    <section className="card assistant" aria-labelledby="assistant-title">
+      <div className="assistant__copy">
+        <span className="chip chip--accent">
+          <i className="fas fa-robot" aria-hidden="true"></i> AI assistant
+        </span>
+        <h2 id="assistant-title" className="assistant__title">
+          Build a ticket by chatting
+        </h2>
+        <p className="muted assistant__text">
+          Ask for picks the way you would ask a bookmaker, then tell it to check
+          out. It runs on a real model, so replies take a few seconds and can be
+          wrong. <Link to="/credits#bet-assistant" className="text-link">How it works</Link>
+        </p>
       </div>
-      <p className="text-sm text-gray-500 mt-2">{message}</p>
-    </div>
+      <form
+        className="assistant__form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (input.trim()) handleSubmit();
+        }}
+      >
+        <label htmlFor="assistant-input" className="sr-only">
+          Your request
+        </label>
+        <input
+          id="assistant-input"
+          type="text"
+          className="input"
+          placeholder="e.g. Arsenal to win and over 2.5 in Chelsea game"
+          value={input}
+          onChange={handleChange}
+          autoComplete="off"
+        />
+        <button type="submit" className="btn btn--dark" disabled={isLoading}>
+          {isLoading ? <Loader isSmall /> : <i className="fas fa-arrow-up" aria-hidden="true"></i>}
+          Send
+        </button>
+      </form>
+      {message ? (
+        <p className="notice assistant__reply" role="status">
+          <i className="fas fa-robot" aria-hidden="true"></i>
+          <span>{message}</span>
+        </p>
+      ) : null}
+    </section>
   );
 };
 

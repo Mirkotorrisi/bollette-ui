@@ -107,10 +107,10 @@ export const PokerView = ({ socket }: Props) => {
                 <span>{t.id.slice(0, 4)}</span>
                 {isCurrentPlayer && (
                   <span
-                    className="ml-2 animate-pulse"
-                    style={{ color: "var(--primary-accent)" }}
+                    className="ml-2"
+                    style={{ color: "var(--accent)" }}
                   >
-                    ●
+                    ● <span className="sr-only">your turn</span>
                   </span>
                 )}
               </button>

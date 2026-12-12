@@ -23,7 +23,7 @@ export const Lobby = ({
   return (
     <aside className="lobby flex flex-col gap-4 w-full px-4 border-r h-full relative">
       <button
-        className="lg:hidden absolute top-4 right-4 text-white text-2xl opacity-50 hover:opacity-100"
+        className="lg:hidden absolute top-4 right-4 text-white text-2xl opacity-50 hover:opacity-100" aria-label="Close lobby"
         onClick={onClose}
       >
         ✕

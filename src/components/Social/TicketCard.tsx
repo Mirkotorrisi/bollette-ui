@@ -101,7 +101,7 @@ export const TicketCard = ({
               </span>
               <small>{moment(b.commence_time).format("ddd DD/MM HH:mm")}</small>
             </div>
-            <span className={`bet_item--${b.status}`}>
+            <span className={`capitalize bet_item--${b.status}`}>
               {b.result} <i>[{Number(b.odd).toFixed(2)}]</i>
             </span>
             <i className={`${faClasses[b.status]} bet_item--${b.status}`}></i>

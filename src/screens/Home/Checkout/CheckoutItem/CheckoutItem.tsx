@@ -2,46 +2,41 @@ import React from "react";
 import { Bet, removeBetFromTicket } from "../../../../redux/tickets";
 import { useAppDispatch } from "../../../../store";
 import { parseDate } from "../../../../utils/betStartParser";
+import { outcomeLabels } from "../../Table/TableHead";
 
 type Props = {
   bet: Bet;
-  index: number;
 };
-const CheckoutItem = ({ bet, index }: Props) => {
+const CheckoutItem = ({ bet }: Props) => {
   const { matchId, teams, start, result, odd, prevOdd } = bet;
   const dispatch = useAppDispatch();
+  const moved = prevOdd != null && prevOdd !== odd;
   return (
-    <div className="checkout__item flex justify-between" key={index}>
-      <div className="checkout__item__match flex flex-col">
-        <span>
-          {teams[0]}-{teams[1]}
+    <li className="slip__item">
+      <div className="slip__match">
+        <span className="slip__teams">
+          {teams[0]} <span className="muted">v</span> {teams[1]}
         </span>
-        <i className="checkout__item__dates">{parseDate(start)}</i>
+        <span className="slip__when">{parseDate(start)}</span>
       </div>
-      <div className="flex text-right">
-        <div className="flex flex-col justify-between mx-4">
-          <span className="checkout__item__result ">{result}</span>
-          {prevOdd && (
-            <span className="checkout__item__odd canc_odd">{prevOdd}</span>
-          )}
-          <span
-            className={`checkout__item__odd ${
-              prevOdd && prevOdd > odd ? "decrement_odd" : "increment_odd"
-            }`}
-          >
-            {odd}
+      <div className="slip__pick">
+        <span className="chip chip--outline">{outcomeLabels[result] ?? result}</span>
+        <span className="slip__odd">
+          {moved && <s className="muted">{Number(prevOdd).toFixed(2)}</s>}
+          <span className={moved ? (prevOdd! > odd ? "neg" : "pos") : undefined}>
+            {Number(odd).toFixed(2)}
           </span>
-        </div>
-        <button
-          className="checkout__item__del"
-          onClick={() => {
-            dispatch(removeBetFromTicket({ matchId }));
-          }}
-        >
-          <i className="fas fa-trash"></i>
-        </button>
+        </span>
       </div>
-    </div>
+      <button
+        type="button"
+        className="btn btn--ghost btn--icon slip__remove"
+        aria-label={`Remove ${teams[0]} v ${teams[1]}`}
+        onClick={() => dispatch(removeBetFromTicket({ matchId }))}
+      >
+        <i className="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </li>
   );
 };
 

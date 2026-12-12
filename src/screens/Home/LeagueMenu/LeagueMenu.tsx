@@ -1,5 +1,26 @@
 import React from "react";
+import bundesliga from "../../../assets/flags/bundesliga.png";
+import championsLeague from "../../../assets/flags/champions_league.png";
+import europaLeague from "../../../assets/flags/europa_league.png";
+import laLiga from "../../../assets/flags/la_liga.png";
+import ligaMax from "../../../assets/flags/liga_max.svg";
+import premierLeague from "../../../assets/flags/premier_league.png";
+import primeiraLiga from "../../../assets/flags/primeira_liga.png";
+import serieB from "../../../assets/flags/seerie_b.png";
+import serieA from "../../../assets/flags/serie_a.png";
 import { CHAMPIONSHIPS } from "../../../consts/enums";
+
+export const leagueFlags: Record<string, string> = {
+  premierLeague,
+  serieA,
+  serieB,
+  ligaMax,
+  bundesliga,
+  laLiga,
+  primeiraLiga,
+  championsLeague,
+  europaLeague,
+};
 
 type Props = {
   leagues: {
@@ -11,28 +32,32 @@ type Props = {
   championship: string;
 };
 
-const LeagueMenu = ({ leagues, setChampionship, championship }: Props) => {
-  return (
-    <div className="w-screen lg:w-auto league_buttons mb-4 lg:mb-0 sticky top-16 lg:top-0">
-      <h2 className="mb-4 hidden lg:block league_buttons__title">
-        Football leagues
-      </h2>
-      <div className="w-full flex lg:flex-col overflow-scroll checkout  lg:relative ">
-        {leagues.map(({ key, label, flag }) => (
+const LeagueMenu = ({ leagues, setChampionship, championship }: Props) => (
+  <nav className="leagues" aria-label="Football leagues">
+    <h2 className="eyebrow leagues__title">Leagues</h2>
+    <ul className="leagues__list">
+      {leagues.map(({ key, label, flag }) => (
+        <li key={key}>
           <button
-            id={key}
-            key={key}
-            className={`${flag} p-3 flex justify-between league_button${
-              key === championship ? "--focused" : ""
-            }`}
+            type="button"
+            className="leagues__item"
+            aria-current={key === championship ? "true" : undefined}
             onClick={() => setChampionship(key)}
           >
-            {label}
+            <img
+              className="leagues__flag"
+              src={leagueFlags[flag]}
+              alt=""
+              width={20}
+              height={20}
+              loading="lazy"
+            />
+            <span>{label}</span>
           </button>
-        ))}
-      </div>
-    </div>
-  );
-};
+        </li>
+      ))}
+    </ul>
+  </nav>
+);
 
 export default LeagueMenu;

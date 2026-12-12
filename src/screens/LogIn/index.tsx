@@ -1,12 +1,11 @@
 import "./index.scss";
-import { useEffect } from "react";
-import { useNavigate } from "react-router";
-import { useSelector } from "react-redux";
+import React, { useEffect } from "react";
 import { FieldValues, useForm } from "react-hook-form";
+import { useSelector } from "react-redux";
+import { useNavigate } from "react-router";
 import { Link, useLocation } from "react-router-dom";
 import { logInUser, selectUser } from "../../redux/user";
 import { useAppDispatch } from "../../store";
-import React from "react";
 
 export const LogIn = () => {
   const { register, handleSubmit } = useForm();
@@ -23,40 +22,50 @@ export const LogIn = () => {
     dispatch(logInUser({ emailOrUsername, password }));
   };
   return (
-    <section className="login flex-1 flex flex-col items-center justify-center">
-      <h1 className="login__title">Log in</h1>
-      <div className="py-16">
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          className="form flex flex-col p-8  items-center gap-4"
-        >
-          <label htmlFor="emailOrUsername" className="form__label">
-            Email or Username
+    <section className="auth">
+      <div className="auth__intro">
+        <span className="eyebrow">Welcome back</span>
+        <h1 className="page__title">Log in to Bollette</h1>
+        <p className="page__lede">
+          Pick up your tickets, leagues and survivor runs where you left them.
+        </p>
+      </div>
+      <form onSubmit={handleSubmit(onSubmit)} className="card form-card auth__form">
+        <div className="field">
+          <label htmlFor="emailOrUsername" className="field__label">
+            Email or username
           </label>
           <input
             id="emailOrUsername"
-            placeholder="username or email"
-            className="form__input px-2 py-4"
+            className="input"
+            autoComplete="username"
+            required
             {...register("emailOrUsername", { required: true })}
           />
-          <label className="form__label" htmlFor="password">
+        </div>
+        <div className="field">
+          <label className="field__label" htmlFor="password">
             Password
           </label>
           <input
             id="password"
-            className="form__input px-2 py-4"
+            className="input"
             type="password"
-            placeholder="password"
+            autoComplete="current-password"
+            required
             {...register("password", { required: true })}
           />
-          <div className="login_buttons mt-8">
-            <input className="form__submit p-4" type="submit" value="Log in" />
-            <Link className="form__redirect p-4" to="/register">
-              Sign up
-            </Link>
-          </div>
-        </form>
-      </div>
+        </div>
+        <button className="btn btn--primary btn--lg btn--block" type="submit">
+          Log in
+        </button>
+        <p className="auth__switch muted">
+          New here?{" "}
+          <Link className="text-link" to="/register">
+            Create an account
+          </Link>
+        </p>
+      </form>
     </section>
   );
 };

@@ -1,56 +1,47 @@
-import { MARKETS, outcomes } from "../../../../consts/enums";
-import "./index.scss";
-
 import React from "react";
+import { MARKETS, outcomes } from "../../../../consts/enums";
 import { Match } from "../../../../service";
 import { useParseDate } from "../hooks/useParseDate";
 import { usePlaceBet } from "../hooks/usePlaceBet";
+import { outcomeLabels } from "../TableHead";
 import { BetButton } from "./BetButton";
 
 interface Props {
   market: MARKETS;
   match: Match;
-  isEven: boolean;
 }
 
-export const QuotaComponent = ({ market, match, isEven }: Props) => {
+export const QuotaComponent = ({ market, match }: Props) => {
   const signs = outcomes[market];
   const { submitOrRemoveBet, isSelected } = usePlaceBet(match);
   const { date, time, isLive } = useParseDate(match.start);
+  const kickoff = isLive ? (
+    <span className="chip chip--live chip--dot">
+      Live{/^\d+$/.test(time) ? ` ${time}'` : ` · ${time}`}
+    </span>
+  ) : (
+    <span className="odds-table__when">
+      <span>{date}</span>
+      <span className="muted">{time}</span>
+    </span>
+  );
   return (
-    <tr
-      className={` bet_buttons_row${isLive ? " row_live" : ""}${
-        isEven ? " even_tab" : ""
-      }`}
-    >
-      <td className="pl-4 py-4 bet_item__teams flex flex-col lg:flex-row">
-        <span>{match.teams[0]}</span>
-        <span className="hidden lg:block"> - </span>
-        <span>{match.teams[1]}</span>
-        {isLive && (
-          <span className="live px-2 lg:ml-3 flex items-center">
-            Live<i className="fas fa-circle ml-2"></i>
-          </span>
-        )}
-        <p className="block lg:hidden bet_item__teams__date">
-          {date} {time} {isLive && <span className="live_tick">'</span>}
-        </p>
-      </td>
-      <td className="text-center bet_item__dates bet_buttons__datetime">
-        {date}
-      </td>
-      <td className="text-center bet_item__dates bet_buttons__datetime">
-        {isLive && <span className="live_tick">'</span>}
-        {time}
-      </td>
-      {signs.map((sign, index) => (
+    <tr>
+      <th scope="row" className="odds-table__match">
+        <span className="odds-table__teams">
+          <span>{match.teams[0]}</span>
+          <span>{match.teams[1]}</span>
+        </span>
+        <span className="odds-table__meta">{kickoff}</span>
+      </th>
+      <td className="odds-table__kickoff">{kickoff}</td>
+      {signs.map((sign) => (
         <BetButton
-          key={sign + index}
-          sign={sign}
-          index={index}
+          key={sign}
+          label={`${match.teams[0]} v ${match.teams[1]}: ${outcomeLabels[sign] ?? sign}`}
           odd={match.odds[sign]}
           isSelected={isSelected(sign)}
-          submitOrRemoveBet={submitOrRemoveBet}
+          onToggle={() => submitOrRemoveBet(sign)}
         />
       ))}
     </tr>

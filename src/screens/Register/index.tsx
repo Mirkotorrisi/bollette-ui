@@ -1,7 +1,8 @@
 import React, { useEffect } from "react";
 import { FieldValues, useForm } from "react-hook-form";
-import { useNavigate } from "react-router";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router";
+import { Link } from "react-router-dom";
 import { registerUser, selectUser } from "../../redux/user";
 import { useAppDispatch } from "../../store";
 import {
@@ -10,6 +11,7 @@ import {
   repeatPassword,
   username,
 } from "../../utils/fieldValidators";
+import "../LogIn/index.scss";
 
 export const Register = () => {
   const {
@@ -30,56 +32,103 @@ export const Register = () => {
     dispatch(registerUser({ username, email, password }));
   };
 
+  const error = (name: string) => {
+    const message = errors?.[name]?.message as string | undefined;
+    return message ? (
+      <span className="field__error" id={`${name}-error`}>
+        {message}
+      </span>
+    ) : null;
+  };
+  const invalid = (name: string) =>
+    errors?.[name]
+      ? { "aria-invalid": true, "aria-describedby": `${name}-error` }
+      : {};
+
   return (
-    <section className="login flex-1 flex flex-col items-center justify-center">
-      <h1 className="login__title">Register</h1>
-      <div className="py-16 ">
-        <form
-          className="form flex flex-col p-10 items-center gap-4"
-          onSubmit={handleSubmit(onSubmit)}
-        >
+    <section className="auth">
+      <div className="auth__intro">
+        <span className="eyebrow">Free to play</span>
+        <h1 className="page__title">Create your account</h1>
+        <p className="page__lede">
+          You start with 100 credits of play money. No card, no real stakes.
+        </p>
+      </div>
+      <form className="card form-card auth__form" onSubmit={handleSubmit(onSubmit)} noValidate>
+        <div className="field">
+          <label className="field__label" htmlFor="reg-username">
+            Username
+          </label>
           <input
-            className="form__input px-2 py-4"
-            {...register("username", { required: true, ...username() })}
-            placeholder="username"
+            id="reg-username"
+            className="input"
+            autoComplete="username"
+            {...invalid("username")}
+            {...register("username", { required: "Choose a username", ...username() })}
           />
-          <span>{errors?.username?.message as string}</span>
+          {error("username") ?? (
+            <span className="field__hint">At least 8 letters or numbers</span>
+          )}
+        </div>
+        <div className="field">
+          <label className="field__label" htmlFor="reg-email">
+            Email
+          </label>
           <input
-            className="form__input px-2 py-4"
-            {...register("email", { required: true, ...emailDomain() })}
-            placeholder="email"
+            id="reg-email"
+            className="input"
             type="email"
+            autoComplete="email"
+            {...invalid("email")}
+            {...register("email", { required: "Enter your email", ...emailDomain() })}
           />
-          <span>{errors?.email?.message as string}</span>
-
+          {error("email")}
+        </div>
+        <div className="field">
+          <label className="field__label" htmlFor="reg-password">
+            Password
+          </label>
           <input
-            className="form__input px-2 py-4"
+            id="reg-password"
+            className="input"
             type="password"
-            {...register("password", { required: true, ...password() })}
-            placeholder="password"
+            autoComplete="new-password"
+            {...invalid("password")}
+            {...register("password", { required: "Choose a password", ...password() })}
           />
-          <span>{errors?.password?.message as string}</span>
-
+          {error("password") ?? (
+            <span className="field__hint">
+              8+ characters with an uppercase letter, a lowercase letter and a number
+            </span>
+          )}
+        </div>
+        <div className="field">
+          <label className="field__label" htmlFor="reg-repeat">
+            Repeat password
+          </label>
           <input
-            className="form__input px-2 py-4"
+            id="reg-repeat"
+            className="input"
             type="password"
-            placeholder="repeat password"
+            autoComplete="new-password"
+            {...invalid("repeatPassword")}
             {...register("repeatPassword", {
-              required: true,
+              required: "Repeat the password",
               ...repeatPassword(watch("password")),
             })}
           />
-          <span>{errors?.repeatPassword?.message as string}</span>
-
-          <div className="login__buttons ">
-            <input
-              type="submit"
-              className="form__submit p-4"
-              value="Register"
-            />
-          </div>
-        </form>
-      </div>
+          {error("repeatPassword")}
+        </div>
+        <button type="submit" className="btn btn--primary btn--lg btn--block">
+          Create account
+        </button>
+        <p className="auth__switch muted">
+          Already playing?{" "}
+          <Link className="text-link" to="/login">
+            Log in
+          </Link>
+        </p>
+      </form>
     </section>
   );
 };

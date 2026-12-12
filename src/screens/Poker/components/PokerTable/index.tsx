@@ -76,7 +76,7 @@ export const PokerTable = ({
     <div className="mx-auto w-full relative grid items-center poker-table lg:p-5">
       <h3 className="table-id">{table?.id}</h3>
       <button
-        className="form__input leave-table px-2 py-4 absolute right-2 top-0 z-50"
+        className="poker-action leave-table absolute right-2 top-2 z-50"
         onClick={leaveTable}
       >
         Leave Table
@@ -162,7 +162,7 @@ export const PokerTable = ({
               />
             ) : (
               <button
-                className="form__input px-2 py-4 my-auto"
+                className="poker-action my-auto"
                 onClick={() => choices[choice].action()}
                 key={choice}
               >

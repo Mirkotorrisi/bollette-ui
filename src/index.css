@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./styles/ui.css";
 
 :root {
   --bolder: 700;
@@ -74,10 +75,4 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;
 }
-.switch-theme {
-  border-radius: 50%;
-  box-shadow: 1px 1px 10px #000000;
-}
-.switch-theme:hover {
-  box-shadow: 1px 1px 10px var(--primary-accent);
-}
+

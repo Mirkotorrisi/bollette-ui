@@ -1,218 +1,351 @@
+/* social screens (leagues, survivor, profiles, tickets) on the app's UI layer (styles/ui.css) */
 .social {
   &__title {
-    font-size: 2.5em;
-    color: var(--primary-accent);
-    font-weight: var(--bold);
-    line-height: 1.1;
+    margin: 0;
+    font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--ink);
   }
   &__subtitle {
-    font-size: 1.3em;
-    font-weight: var(--bold);
-    color: var(--primary-accent);
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
   }
   &__muted {
-    color: var(--grey-100);
+    color: var(--muted);
   }
   &__card {
-    background-color: var(--grey-400);
-    border-radius: 10px;
-    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.164);
-    backdrop-filter: blur(50px);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--raise);
   }
   &__grid {
     display: grid;
-    gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   }
   &__stat {
-    background: linear-gradient(
-      to right bottom,
-      var(--primary-accent-300),
-      var(--primary-accent-200)
-    );
-    border-radius: 10px;
-    padding: 0.75rem 1rem;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--card);
     &__label {
-      font-size: 0.8em;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--grey-100);
-      font-weight: var(--bold);
+      color: var(--muted);
     }
     &__value {
-      font-size: 1.6em;
-      font-weight: var(--bolder);
-      color: var(--font-primary);
+      margin-top: 6px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      small {
+        font-size: 0.8125rem;
+        font-weight: 400;
+      }
       &--positive {
-        color: var(--green);
+        color: var(--pos);
       }
       &--negative {
-        color: var(--red);
+        color: var(--neg);
       }
     }
   }
   &__badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.4rem 0.8rem;
+    gap: 8px;
+    height: 32px;
+    padding: 0 14px;
     border-radius: 999px;
-    border: 1px solid var(--primary-accent);
-    color: var(--primary-accent);
-    font-weight: var(--bold);
+    border: 1px solid var(--line-strong);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 500;
     white-space: nowrap;
+    i {
+      color: var(--accent);
+    }
   }
   &__tag {
-    display: inline-block;
-    padding: 0.1rem 0.6rem;
+    --chip: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0 10px;
     border-radius: 999px;
-    font-size: 0.75em;
-    font-weight: var(--bold);
-    background-color: var(--primary-accent);
-    color: var(--secondary-accent);
-    &--outline {
-      background: transparent;
-      border: 1px solid var(--primary-accent);
-      color: var(--primary-accent);
+    background: color-mix(in oklab, var(--chip) 12%, transparent);
+    color: var(--chip);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
     }
-    &--won {
-      background-color: var(--green);
+    &--won,
+    &--active {
+      --chip: var(--pos);
+      text-transform: capitalize;
     }
-    &--lost {
-      background-color: var(--red);
+    &--lost,
+    &--eliminated {
+      --chip: var(--neg);
+      text-transform: capitalize;
     }
     &--ongoing {
-      background-color: var(--grey-100);
+      --chip: var(--muted);
+      text-transform: capitalize;
     }
-    &--eliminated {
-      background-color: var(--red);
-    }
-    &--active {
-      background-color: var(--green);
+    &--outline {
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      &::before {
+        display: none;
+      }
     }
   }
+  a.social__tag--outline:hover {
+    border-color: var(--ink);
+  }
   &__button {
-    border-radius: 10px;
-    font-weight: var(--bold);
-    padding: 0.5rem 1rem;
-    background-color: var(--primary-accent);
-    color: var(--secondary-accent);
-    border: 1px solid var(--primary-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--action-ink);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
     cursor: pointer;
+    transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease),
+      transform 0.12s var(--ease);
     &:hover {
-      background-color: var(--primary-accent-100);
+      background: color-mix(in oklab, var(--accent) 86%, var(--ink));
+      border-color: color-mix(in oklab, var(--accent) 86%, var(--ink));
+    }
+    &:active {
+      transform: translateY(1px) scale(0.985);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
     &:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
+      transform: none;
+    }
+    i {
+      font-size: 0.875em;
     }
     &--ghost {
-      background: transparent;
-      color: var(--primary-accent);
+      min-height: 36px;
+      padding: 0 14px;
+      font-size: 0.875rem;
+      background: var(--card);
+      border-color: var(--line-strong);
+      color: var(--ink);
+      &:hover {
+        background: var(--card);
+        border-color: var(--ink);
+      }
     }
   }
   &__input {
-    border-radius: 10px;
-    border: 1px solid var(--font-primary);
-    color: #000000;
-    background: #ffffff;
-    padding: 0.5rem 0.75rem;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: max(1rem, 1em);
+    &:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: var(--focus);
+    }
   }
   &__table {
     width: 100%;
-    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.164);
-    background: linear-gradient(
-      to right bottom,
-      var(--primary-accent-300),
-      var(--primary-accent-200)
-    );
-    font-weight: var(--bold);
-    border-radius: 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--card);
     overflow: hidden;
-    th {
-      color: var(--primary-accent);
-      text-align: left;
-      padding: 0.5rem 1rem;
-    }
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.9375rem;
+    color: var(--ink);
+    th,
     td {
-      padding: 0.4rem 1rem;
+      padding: 12px 16px;
+      text-align: start;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: var(--card);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    tbody tr:last-child > * {
+      border-bottom: 0;
+    }
+    tbody tr:hover {
+      background: color-mix(in oklab, var(--surface) 70%, transparent);
     }
     tr.social__table__me {
-      background-color: var(--primary-accent-400);
-    }
-    tr.social__table__row:nth-child(even) {
-      background-color: var(--primary-accent-400);
+      background: color-mix(in oklab, var(--accent) 8%, transparent);
+      > :first-child {
+        box-shadow: inset 3px 0 0 var(--accent);
+      }
     }
   }
   &__link {
-    color: var(--primary-accent);
-    font-weight: var(--bold);
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 3px;
+    transition: color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
     &:hover {
-      text-decoration: underline;
+      color: var(--accent);
+      text-decoration-color: currentColor;
     }
   }
   &__code {
-    font-family: monospace;
-    font-size: 1.4em;
-    letter-spacing: 0.2em;
-    padding: 0.3rem 0.8rem;
-    border-radius: 10px;
-    background-color: var(--primary-accent-400);
-    color: var(--primary-accent);
-    font-weight: var(--bolder);
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 12px;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--ink);
   }
   &__hidden {
-    opacity: 0.7;
-    font-style: italic;
+    color: var(--muted);
+    font-size: 0.875rem;
   }
 }
 
+/* a ticket as a card: head with status, one row a pick, a three-figure foot */
 .ticket-card {
-  border-radius: 10px;
-  box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.233);
-  background-color: var(--primary-accent-400);
-  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--raise);
   overflow: hidden;
   &__head {
-    background-color: var(--grey-200);
-    font-weight: var(--bold);
-    padding: 0.5rem 1rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 0.5rem;
+    gap: 8px;
     flex-wrap: wrap;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.875rem;
   }
   &__row {
     display: grid;
-    grid-template-columns: 1fr auto auto;
-    gap: 0.75rem;
-    padding: 0.35rem 1rem;
-    font-weight: var(--bold);
+    grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
-    border-bottom: 1px solid var(--primary-accent-300);
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9375rem;
+    i {
+      font-style: normal;
+    }
   }
   &__teams {
     display: flex;
     flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    font-weight: 500;
     small {
-      color: var(--grey-100);
-      font-weight: normal;
+      color: var(--muted);
+      font-weight: 400;
+      font-size: 0.75rem;
     }
   }
   &__foot {
-    background-color: var(--primary-accent-100);
-    color: var(--secondary-accent);
-    font-weight: var(--bold);
-    padding: 0.5rem 1rem;
+    margin-top: auto;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.25rem;
+    gap: 8px;
+    padding: 14px 16px;
+    background: var(--surface);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
     small {
       display: block;
-      opacity: 0.85;
-      font-size: 0.75em;
+      margin-bottom: 2px;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
+      color: var(--muted);
     }
+    > :last-child {
+      text-align: end;
+    }
+  }
+}
+
+.bet_item {
+  color: var(--ink);
+  &--won {
+    color: var(--pos);
+  }
+  &--lost {
+    color: var(--neg);
+  }
+  &--ongoing {
+    color: var(--muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social__button,
+  .social__link {
+    transition: none;
   }
 }

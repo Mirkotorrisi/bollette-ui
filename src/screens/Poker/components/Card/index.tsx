@@ -14,7 +14,7 @@ export const Card = ({ card, className = "" }: CardProps) => {
 
   return (
     <div
-      className={`card rounded-md shadow-lg relative bg-left-top bg-no-repeat ${className}`}
+      className={`playing-card rounded-md shadow-lg relative bg-left-top bg-no-repeat ${className}`}
       style={{
         backgroundImage: `url(${cardImageUrl})`,
       }}

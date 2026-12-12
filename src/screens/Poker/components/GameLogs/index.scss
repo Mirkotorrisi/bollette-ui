@@ -24,12 +24,12 @@
 
   &__header {
     padding: 1rem 1.25rem;
-    background: linear-gradient(135deg, var(--primary-accent) 0%, #b84100 100%);
+    background: rgb(255 255 255 / 0.04);
     color: #fff;
-    font-weight: 800;
-    font-size: 0.85rem;
+    font-weight: 500;
+    font-size: 0.75rem;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0.08em;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 

@@ -88,11 +88,14 @@
   }
 
   button {
-    background: linear-gradient(135deg, var(--primary-accent) 0%, #b84100 100%);
-    color: #fff;
-    font-weight: 800;
+    background: var(--accent);
+    color: var(--action-ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.02em;
     padding: 0.8rem 1.5rem;
-    border-radius: 25px;
+    min-height: 44px;
+    border-radius: 999px;
     border: none;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -105,13 +108,16 @@
     }
 
     &:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 15px rgba(255, 81, 0, 0.4);
-      filter: brightness(1.1);
+      background: color-mix(in oklab, var(--accent) 86%, #000);
     }
 
     &:active {
-      transform: translateY(0);
+      transform: translateY(1px) scale(0.985);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
     }
 
     &.leave-table {
@@ -139,7 +145,6 @@
   color: var(--primary-accent);
   font-size: 1.5rem;
   font-weight: 900;
-  box-shadow: 0 0 20px rgba(255, 81, 0, 0.2);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -156,5 +161,26 @@
     @media (max-width: 1024px) {
       font-size: 0.8rem;
     }
+  }
+}
+
+.poker-action.leave-table {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.4);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.12s ease;
+  &:hover {
+    border-color: #ff6b5e;
+    background: rgb(255 80 60 / 0.15);
+  }
+  &:active {
+    transform: translateY(1px) scale(0.985);
   }
 }

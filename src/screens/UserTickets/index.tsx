@@ -7,6 +7,7 @@ import { BET_MODE, modeLabels, publicProfileUrl, publicTicketUrl } from "../../c
 import { selectUser } from "../../redux/user";
 import { getTickets } from "../../service";
 import "../../components/Social/social.scss";
+import { Segmented } from "../../components/ui/Segmented";
 import "./index.scss";
 
 type betStatus = "won" | "lost" | "ongoing";
@@ -30,7 +31,12 @@ export const UserTickets = () => {
   const [filtered, setFiltered] = useState<Ticket[]>();
   const [filter, setFilter] = useState<betStatus>("ongoing");
   const user = useSelector(selectUser);
-  const filters: betStatus[] = ["ongoing", "lost", "won"];
+  const filters: betStatus[] = ["ongoing", "won", "lost"];
+  const filterLabels: Record<betStatus, string> = {
+    ongoing: "Open",
+    won: "Won",
+    lost: "Lost",
+  };
 
   const filterTickets = useCallback(async () => {
     const res = await getTickets();
@@ -47,44 +53,45 @@ export const UserTickets = () => {
   }, [filterTickets]);
 
   return (
-    <section className="flex-1 flex flex-col mb-8 items-center justify-center">
-      <h1 className="tickets__title">{user.username} Tickets</h1>
-      <div className="flex gap-2 items-center mb-4 flex-wrap justify-center">
-        <Link className="social__link" to={`/u/${user.username}`}>
-          <i className="fas fa-user-circle"></i> My public profile
-        </Link>
-        <CopyLinkButton url={publicProfileUrl(user.username)} label="Share profile" />
-      </div>
-      <div className="filter_buttons">
-        {filters.map((i: betStatus) => (
-          <button
-            key={i}
-            className={`mr-2 px-2 table__header__button${
-              filter === i ? "--focused" : ""
-            }`}
-            onClick={() => setFilter(i)}
-          >
-            {i}
-          </button>
-        ))}
-      </div>
-      <div className="tickets_container w-full py-8 md:p-16">
-        {filtered?.map(
-          ({
-            ticket_id,
-            bolletta_status,
-            max_win,
-            bet_import,
-            tickets,
-            mode,
-            context_id,
-            context_name,
-          }) => (
-            <div className="tickets" key={ticket_id}>
-              <table key={ticket_id} className={`tickets__item p-4`}>
-                <caption className="tickets__caption">
-                  <div className="flex justify-between items-center px-4 gap-2 flex-wrap">
-                    <h4 className={`bet_item--${bolletta_status}`}>{ticket_id}</h4>
+    <section className="page">
+      <header className="page__head">
+        <div>
+          <span className="eyebrow">{user.username}</span>
+          <h1 className="page__title">My tickets</h1>
+        </div>
+        <div className="flex gap-2 items-center flex-wrap">
+          <Link className="btn btn--sm" to={`/u/${user.username}`}>
+            <i className="fas fa-user-circle" aria-hidden="true"></i> Public profile
+          </Link>
+          <CopyLinkButton url={publicProfileUrl(user.username)} label="Share profile" />
+        </div>
+      </header>
+      <Segmented
+        label="Ticket status"
+        options={filters.map((f) => ({ value: f, label: filterLabels[f] }))}
+        value={filter}
+        onChange={setFilter}
+        className="self-start"
+      />
+      {filtered === undefined ? null : filtered.length ? (
+        <div className="tickets-grid">
+          {filtered.map(
+            ({
+              ticket_id,
+              bolletta_status,
+              max_win,
+              bet_import,
+              tickets,
+              mode,
+              context_id,
+              context_name,
+            }) => (
+              <article className="ticket-card" key={ticket_id}>
+                <header className="ticket-card__head">
+                  <span className="flex items-center gap-2 flex-wrap">
+                    <span className={`social__tag social__tag--${bolletta_status}`}>
+                      {bolletta_status}
+                    </span>
                     {mode && mode !== BET_MODE.GLOBAL && (
                       <Link
                         className="social__tag social__tag--outline"
@@ -98,56 +105,73 @@ export const UserTickets = () => {
                         {context_name ? ` · ${context_name}` : ""}
                       </Link>
                     )}
-                    <CopyLinkButton url={publicTicketUrl(ticket_id)} />
-                  </div>
-                </caption>
-                <tbody className={` tickets__item__body--${bolletta_status}`}>
-                  {tickets.map(
-                    ({ team_1, team_2, bet_status, result, odd }, i) => (
-                      <tr className="bet_item " key={i}>
-                        <td className="px-4 py-1">{team_1}</td>
-                        <td className="px-4 ">{team_2}</td>
-                        <td className={`lg:px-4  bet_item--${bet_status}`}>
-                          {result}
-                        </td>
-                        <td className={`lg:px-4 bet_item--${bet_status}`}>
-                          [{odd}]
-                        </td>
-                        <td className={`lg:px-4 bet_item--${bet_status}`}>
-                          <i className={faClasses[bet_status]}></i>
-                        </td>
-                      </tr>
-                    )
-                  )}
-                </tbody>
-              </table>
-              <div className="tickets__checkout grid grid-cols-2 w-full">
-                {mode === BET_MODE.SURVIVOR ? (
-                  <>
-                    <p className="pl-4 py-1">Survivor pick</p>
-                    <span className="pl-4 py-1">
-                      {bolletta_status === "won"
-                        ? "survived"
-                        : bolletta_status === "lost"
-                        ? "eliminated"
-                        : "pending"}
+                    <small className="muted">#{ticket_id}</small>
+                  </span>
+                  <CopyLinkButton url={publicTicketUrl(ticket_id)} />
+                </header>
+                {tickets.map(({ team_1, team_2, bet_status, result, odd }, i) => (
+                  <div className="ticket-card__row" key={i}>
+                    <span className="ticket-card__teams">
+                      <span>
+                        {team_1} <span className="muted">v</span> {team_2}
+                      </span>
                     </span>
-                  </>
-                ) : (
-                  <>
-                    <p className="pl-4 py-1">Import</p>
-                    <span className="pl-4 py-1">{bet_import} $</span>
-                    <p className="px-4 py-1">Potential win</p>
-                    <span className="pl-4 py-1">{max_win} $</span>
-                  </>
-                )}
-                <p className="px-4 py-1">Status</p>
-                <span className="pl-4 py-1">{bolletta_status}</span>
-              </div>
-            </div>
-          )
-        )}
-      </div>
+                    <span className={`capitalize bet_item--${bet_status}`}>
+                      {result} · {Number(odd).toFixed(2)}
+                    </span>
+                    <i
+                      className={`${faClasses[bet_status]} bet_item--${bet_status}`}
+                      aria-label={bet_status}
+                    ></i>
+                  </div>
+                ))}
+                <footer className="ticket-card__foot">
+                  {mode === BET_MODE.SURVIVOR ? (
+                    <>
+                      <span>
+                        <small>Mode</small>Survivor
+                      </span>
+                      <span>
+                        <small>Stake</small>—
+                      </span>
+                      <span>
+                        <small>Outcome</small>
+                        {bolletta_status === "won"
+                          ? "Survived"
+                          : bolletta_status === "lost"
+                          ? "Eliminated"
+                          : "Pending"}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <span>
+                        <small>Picks</small>
+                        {tickets.length}
+                      </span>
+                      <span>
+                        <small>Stake</small>
+                        {bet_import} $
+                      </span>
+                      <span>
+                        <small>{bolletta_status === "won" ? "Won" : "Potential win"}</small>
+                        {Number(max_win).toFixed(2)} $
+                      </span>
+                    </>
+                  )}
+                </footer>
+              </article>
+            )
+          )}
+        </div>
+      ) : (
+        <div className="empty-state">
+          No {filterLabels[filter].toLowerCase()} tickets.{" "}
+          <Link className="text-link" to="/play">
+            Open the odds board
+          </Link>
+        </div>
+      )}
     </section>
   );
 };

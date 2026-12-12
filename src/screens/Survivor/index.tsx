@@ -99,25 +99,27 @@ export const Survivor = () => {
 
       {showCreate && (
         <form className="form flex flex-col p-8 gap-3 w-full max-w-lg" onSubmit={onCreate}>
-          <label className="form__label">Tournament name</label>
+          <label className="form__label" htmlFor="sv-name">Tournament name</label>
           <input
-            className="form__input px-2 py-2"
+            id="sv-name"
+            className="form__input"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
             minLength={3}
             placeholder="Survivor del weekend"
           />
-          <label className="form__label">Minimum total odd per pick</label>
+          <label className="form__label" htmlFor="sv-odd">Minimum total odd per pick</label>
           <input
-            className="form__input px-2 py-2"
+            id="sv-odd"
+            className="form__input"
             type="number"
             step="0.05"
             min={1.01}
             value={minOdd}
             onChange={(e) => setMinOdd(Number(e.target.value))}
           />
-          <label className="form__label">Rounds</label>
+          <span className="form__label">Rounds</span>
           <p className="social__muted text-sm">
             Deadline = last moment to lock the pick; matches must kick off between the
             deadline and the end of the round.
@@ -126,15 +128,17 @@ export const Survivor = () => {
             <div className="grid grid-cols-1 md:grid-cols-5 gap-2 items-center" key={i}>
               <span className="form__label">Round {i + 1}</span>
               <input
-                className="form__input px-2 py-1 md:col-span-2"
+                className="form__input md:col-span-2"
                 type="datetime-local"
+                aria-label={`Round ${i + 1} deadline`}
                 value={r.starts_at}
                 onChange={(e) => updateRound(i, "starts_at", e.target.value)}
                 required
               />
               <input
-                className="form__input px-2 py-1 md:col-span-2"
+                className="form__input md:col-span-2"
                 type="datetime-local"
+                aria-label={`Round ${i + 1} end`}
                 value={r.ends_at}
                 onChange={(e) => updateRound(i, "ends_at", e.target.value)}
                 required
@@ -169,7 +173,9 @@ export const Survivor = () => {
               </button>
             )}
           </div>
-          <input className="form__submit p-3 mt-2" type="submit" value="Create" />
+          <button className="btn btn--primary btn--block mt-2" type="submit">
+            Create
+          </button>
         </form>
       )}
 

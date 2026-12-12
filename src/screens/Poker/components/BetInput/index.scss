@@ -1,42 +1,57 @@
 .bet-input {
-  background: rgba(40, 40, 40, 0.8);
-  backdrop-filter: blur(10px);
-  border-radius: 15px;
-  padding: 10px;
-  border: 1px solid var(--primary-accent-300);
-  gap: 15px;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 18px;
+  background: rgb(20 20 20 / 0.85);
 }
 
 .amount_chip {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  font-weight: 700;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  background: transparent;
   color: #fff;
-  border-radius: 8px;
-  font-size: 0.5rem;
-  padding: 4px 8px;
-  text-transform: uppercase;
-  transition: all 0.2s ease;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
 
   &:hover {
-    cursor: pointer;
-    background: var(--primary-accent);
-    color: #fff;
-    border-color: var(--primary-accent);
+    border-color: var(--accent);
+    background: rgb(255 81 0 / 0.14);
+  }
+  &:active {
+    transform: scale(0.97);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
 .amount_input {
-  background: transparent;
-  border: none;
-  font-weight: 800;
-  color: var(--primary-accent);
-  text-align: end;
-  font-size: 1.5rem;
   width: 100%;
-  outline: none;
-  font-family: 'Outfit', sans-serif;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 10px;
+  background: rgb(0 0 0 / 0.3);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
 
+  &:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
   &::-webkit-inner-spin-button,
   &::-webkit-outer-spin-button {
     -webkit-appearance: none;

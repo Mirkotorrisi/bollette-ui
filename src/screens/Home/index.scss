@@ -1,81 +1,224 @@
-.league_buttons {
-  &__title {
-    font-size: 1.5em;
-    font-weight: var(--bold);
-  }
+/* the odds board: leagues and top players | assistant and odds | the ticket */
+.board {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: 32px var(--gut) 96px;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr) 340px;
+  gap: 32px;
+  align-items: start;
 }
-.league_button {
-  & {
-    border: 1px solid var(--primary-accent-100);
-    font-weight: var(--bold);
-    background-size: 25%;
-    min-width: 10em;
-    background-position: 100% 30%;
-    background-repeat: no-repeat;
-    white-space: nowrap;
-  }
-  &--focused {
-    background-color: var(--primary-accent);
-    background-size: 30%;
-    min-width: 10em;
-    background-position: 110% 10%;
-    font-weight: var(--bold);
-
-    background-repeat: no-repeat;
-    white-space: nowrap;
-    color: var(--secondary-accent);
-  }
-
-  &:first-child {
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-    @media screen and (max-width: 768px) {
-      border-bottom-left-radius: 10px;
-      border-top-right-radius: 0px;
-    }
-  }
-  &:last-child {
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
-    @media screen and (max-width: 768px) {
-      border-top-right-radius: 10px;
-      border-bottom-left-radius: 0px;
-    }
-  }
-  &:hover {
-    cursor: pointer;
-    background-color: var(--primary-accent-100);
-    color: var(--font-primary);
-    background-size: 30%;
-    background-repeat: no-repeat;
-    white-space: nowrap;
-  }
+.board__side {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.board__main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
 }
 
-.premierLeague {
-  background-image: url("../../assets/flags/premier_league.png");
+/* leagues */
+.leagues__title {
+  padding-inline: 12px;
 }
-.serieA {
-  background-image: url("../../assets/flags/serie_a.png");
+.leagues__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
-.serieB {
-  background-image: url("../../assets/flags/seerie_b.png");
+.leagues__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s var(--ease), color 0.15s var(--ease),
+    transform 0.12s var(--ease);
 }
-.primeiraLiga {
-  background-image: url("../../assets/flags/primeira_liga.png");
+.leagues__item:hover {
+  background: var(--surface);
+  color: var(--ink);
 }
-.laLiga {
-  background-image: url("../../assets/flags/la_liga.png");
+.leagues__item:active {
+  transform: scale(0.985);
 }
-.europaLeague {
-  background-image: url("../../assets/flags/europa_league.png");
+.leagues__item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
-.championsLeague {
-  background-image: url("../../assets/flags/champions_league.png");
+.leagues__item[aria-current="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 3px 0 0 var(--accent);
 }
-.ligaMax {
-  background-image: url("../../assets/flags/liga_max.svg");
+.leagues__flag {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex: none;
 }
-.bundesliga {
-  background-image: url("../../assets/flags/bundesliga.png");
+[data-theme="dark"] .leagues__flag,
+[data-theme="dark"] .odds__flag {
+  background: #fff;
+  border-radius: 6px;
+  padding: 2px;
+}
+
+/* top players */
+.ranking {
+  overflow: hidden;
+}
+.ranking__head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.ranking__head .eyebrow {
+  margin: 0;
+}
+.ranking__head .seg__opt {
+  min-height: 32px;
+  font-size: 0.8125rem;
+}
+.ranking__table {
+  font-size: 0.875rem;
+}
+.ranking__table {
+  table-layout: fixed;
+}
+.ranking__table td:first-child {
+  padding-right: 0;
+}
+.ranking__table th[scope="row"] {
+  padding-inline: 8px;
+}
+.ranking__table td.num {
+  padding-left: 0;
+}
+.ranking__table th[scope="row"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* assistant */
+.assistant {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 16px 32px;
+  align-items: center;
+  padding: 24px;
+}
+.assistant__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.assistant__title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.assistant__text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.assistant__form {
+  display: flex;
+  gap: 8px;
+}
+.assistant__form .input {
+  flex: 1;
+  border-radius: 999px;
+  padding-inline: 18px;
+}
+.assistant__form .btn {
+  min-height: 48px;
+}
+.assistant__form .spinner--sm {
+  width: 16px;
+  height: 16px;
+}
+.assistant__reply {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+@media (max-width: 1279px) {
+  .board {
+    grid-template-columns: 220px minmax(0, 1fr) 300px;
+    gap: 24px;
+  }
+  .assistant {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 1023px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 16px;
+    padding-bottom: 120px;
+    gap: 20px;
+  }
+  .board__side {
+    position: static;
+    min-width: 0;
+  }
+  .ranking {
+    display: none;
+  }
+  .leagues .leagues__title {
+    display: none;
+  }
+  .leagues__list {
+    flex-direction: row;
+    gap: 8px;
+    overflow-x: auto;
+    margin-inline: calc(var(--gut) * -1);
+    padding-inline: var(--gut);
+    scrollbar-width: none;
+  }
+  .leagues__item {
+    width: auto;
+    min-height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0 14px 0 10px;
+  }
+  .leagues__item[aria-current="true"] {
+    box-shadow: none;
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--background);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leagues__item {
+    transition: none;
+  }
 }

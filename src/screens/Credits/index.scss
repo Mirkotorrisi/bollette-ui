@@ -4,32 +4,31 @@
 
 .credits {
   &__title {
-    color: var(--primary-accent);
-    font-weight: var(--bold);
-    font-size: 2.5em;
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
   }
   &__card {
     overflow: show;
-    box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.5);
-    background-color: var(--grey-200);
-    border-left: 1px solid var(--grey-300);
-    border-top: 1px solid var(--font-primary);
-    backdrop-filter: blur(25px);
+    box-shadow: var(--raise);
+    background-color: var(--card);
+    border: 1px solid var(--line);
     max-width: 30em;
-    border-radius: 10px;
+    border-radius: var(--radius-lg);
     &__title {
-      font-size: 2em;
-      color: var(--primary-accent);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ink);
       text-decoration: none;
       &:hover {
-        animation: glow 1s infinite;
+        color: var(--accent);
       }
     }
     &__paragraph {
-      color: var(--secondary-accent);
-      font-size: 1.3em;
-
-      font-weight: var(--bold);
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.55;
     }
     &__link {
       color: var(--primary-accent);

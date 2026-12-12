@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback, useEffect, useRef } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { hideModal, selectModal } from "../../redux/modals";
@@ -10,6 +10,7 @@ const Modal = () => {
   const modal = useSelector(selectModal);
   const dispatch = useAppDispatch();
   const navigation = useNavigate();
+  const ref = useRef<HTMLDialogElement>(null);
   const {
     error,
     status,
@@ -23,57 +24,84 @@ const Modal = () => {
     mode,
   } = modal;
 
-  const closeModal = (e: { stopPropagation: () => void }) => {
-    if (status === 401) {
+  const isError = !!error;
+  const isSession = status === 401;
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (show && !dialog.open) dialog.showModal();
+    if (!show && dialog.open) dialog.close();
+  }, [show]);
+
+  const closeModal = useCallback(() => {
+    if (isSession) {
       navigation("/login");
       dispatch(logOut());
     }
     dispatch(hideModal());
-    e.stopPropagation();
-  };
-  return (
-    <div className={`modal ${show ? "fixed" : "hidden"}`} onClick={closeModal}>
-      <div className="modal__content" onClick={(e) => e.stopPropagation()}>
-        <h5 className="close" onClick={closeModal}>
-          &times;
-        </h5>
-        <h2 className="px-4 modal__title">{title || "Bet Placed"}</h2>
-        <div className="modal_content flex flex-col gap-4">
-          {maxWin && ticket_id && (
-            <h4 className="modal__error-status">
-              <i className="fas fa-futbol"></i>
-            </h4>
-          )}
+  }, [isSession, navigation, dispatch]);
 
-          {context_label && (
-            <p className="modal__paragraph mt-12 mx-auto">
-              {mode === "SURVIVOR" ? "Survivor pick for" : "Played in league"}:{" "}
-              <b>{context_label}</b>
-            </p>
-          )}
-          {maxWin && mode !== "SURVIVOR" && (
-            <p className="modal__paragraph mt-12 mx-auto">Max win: {maxWin}$</p>
-          )}
-          {balance != null && mode === "LEAGUE" && (
-            <p className="modal__paragraph mx-auto">League balance: {balance}$</p>
-          )}
-          {ticket_id && (
-            <p className="modal__paragraph mx-auto">Ticket id: {ticket_id}</p>
-          )}
-          {account_sum && (
-            <p className="modal__paragraph mx-auto">
-              Your balance: {account_sum}$
-            </p>
-          )}
-          {error && (
-            <>
-              <h4 className="modal__error-status">{status}</h4>
-              <p className="modal__paragraph mt-12 mx-auto">{error}</p>
-            </>
-          )}
-        </div>
+  const rows: [string, React.ReactNode][] = [];
+  if (context_label)
+    rows.push([mode === "SURVIVOR" ? "Survivor" : "League", context_label]);
+  if (maxWin && mode !== "SURVIVOR") rows.push(["Potential win", `${maxWin} $`]);
+  if (balance != null && mode === "LEAGUE") rows.push(["League balance", `${balance} $`]);
+  if (account_sum) rows.push(["Your balance", `${account_sum} $`]);
+  if (ticket_id) rows.push(["Ticket", `#${ticket_id}`]);
+
+  return (
+    <dialog
+      ref={ref}
+      className="dialog"
+      aria-labelledby="dialog-title"
+      onClose={() => show && closeModal()}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) closeModal();
+      }}
+    >
+      <div className="dialog__panel">
+        <span
+          className={`dialog__icon${isError ? " dialog__icon--error" : ""}`}
+          aria-hidden="true"
+        >
+          <i
+            className={`fas fa-${
+              isSession ? "lock" : isError ? "exclamation" : "check"
+            }`}
+          ></i>
+        </span>
+        <h2 id="dialog-title" className="dialog__title">
+          {title || "Ticket placed"}
+        </h2>
+        {error && (
+          <p className="dialog__text">
+            {error}
+            {status && !isSession ? (
+              <span className="muted"> · Error {status}</span>
+            ) : null}
+          </p>
+        )}
+        {rows.length ? (
+          <dl className="dialog__rows">
+            {rows.map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+        <button
+          type="button"
+          className={`btn btn--block ${isError ? "btn--dark" : "btn--primary"}`}
+          onClick={closeModal}
+          autoFocus
+        >
+          {isSession ? "Log in again" : isError ? "Close" : "Done"}
+        </button>
       </div>
-    </div>
+    </dialog>
   );
 };
 export default Modal;

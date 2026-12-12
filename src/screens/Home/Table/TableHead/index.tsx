@@ -1,20 +1,30 @@
 import React from "react";
 import { markets } from "../../../../consts/entities";
-import "./index.scss";
+
 interface Props {
   market: (typeof markets)[number];
 }
 
-export const TableHead = ({ market }: Props) => (
-  <thead className="bet_buttons_head">
-    <tr>
-      <th className="py-2">Event</th>
-      <th className="py-2 bet_buttons__datetime">Date</th>
-      <th className="py-2 bet_buttons__datetime">Time</th>
+export const outcomeLabels: Record<string, string> = {
+  home: "1",
+  draw: "X",
+  away: "2",
+  over: "Over",
+  under: "Under",
+  gg: "Yes",
+  ng: "No",
+};
 
-      {market.outcomes.map((outcome, index) => (
-        <th className="py-2" key={outcome + index}>
-          {outcome}
+export const TableHead = ({ market }: Props) => (
+  <thead>
+    <tr>
+      <th scope="col">Match</th>
+      <th scope="col" className="odds-table__kickoff">
+        Kick-off
+      </th>
+      {market.outcomes.map((outcome) => (
+        <th scope="col" className="center odds-table__outcome" key={outcome}>
+          {outcomeLabels[outcome] ?? outcome}
         </th>
       ))}
     </tr>
