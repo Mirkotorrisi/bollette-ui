@@ -52,7 +52,7 @@ export const LeagueDetail = () => {
           <span className="social__code">{league.code}</span>
           <CopyLinkButton url={leagueJoinUrl(league.code)} label="Invite link" />
           {league.is_active && (
-            <Link className="social__button" to="/">
+            <Link className="social__button" to="/play">
               Place a league bet
             </Link>
           )}

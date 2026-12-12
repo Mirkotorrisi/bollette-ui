@@ -17,7 +17,7 @@ import { SurvivorDetail } from "../screens/Survivor/SurvivorDetail";
 
 export const routes = [
   {
-    path: "/",
+    path: "/play",
     component: Home,
   },
   {

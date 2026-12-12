@@ -17,7 +17,7 @@ export const LogIn = () => {
 
   useEffect(() => {
     const redirect = search?.split("redirect=")?.[1];
-    if (user.id) navigate(redirect ?? "/");
+    if (user.id) navigate(redirect ?? "/play");
   }, [search, user, navigate]);
   const onSubmit = async ({ emailOrUsername, password }: FieldValues) => {
     dispatch(logInUser({ emailOrUsername, password }));

@@ -89,7 +89,7 @@ export const SurvivorDetail = () => {
             </Link>
           ))}
         {canPick && (
-          <Link className="social__button" to="/">
+          <Link className="social__button" to="/play">
             Lock your round {current_round?.round_number} pick
           </Link>
         )}

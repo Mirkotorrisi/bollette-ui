@@ -47,6 +47,7 @@ function App() {
           {routes.map(({ path, component }, i) => (
             <Route path={path} Component={component} key={i} />
           ))}
+          <Route path="/" element={<Navigate to="/play" replace />} />
           <Route element={<ProtectedRoute />}>
             {protectedRoutes.map(({ component, path }) => (
               <Route path={path} Component={component} key={path} />

@@ -44,7 +44,7 @@ export const PublicTicket = () => {
         <TicketCard ticket={ticket} />
       </div>
       <CopyLinkButton url={publicTicketUrl(ticket.ticket_id)} label="Copy link" />
-      <Link className="social__button" to="/">
+      <Link className="social__button" to="/play">
         Play your own ticket
       </Link>
     </section>

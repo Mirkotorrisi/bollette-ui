@@ -23,7 +23,7 @@ export const Register = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (user.id) navigate("/");
+    if (user.id) navigate("/play");
   }, [user, navigate]);
 
   const onSubmit = async ({ username, email, password }: FieldValues) => {
