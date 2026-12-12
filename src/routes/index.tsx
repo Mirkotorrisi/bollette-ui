@@ -6,6 +6,14 @@ import Poker from "../screens/Poker";
 import { Register } from "../screens/Register";
 import { Slot } from "../screens/Slot";
 import { UserTickets } from "../screens/UserTickets";
+import { Leaderboard } from "../screens/Leaderboard";
+import { PublicProfile } from "../screens/PublicProfile";
+import { PublicTicket } from "../screens/PublicTicket";
+import { Leagues } from "../screens/Leagues";
+import { LeagueDetail } from "../screens/Leagues/LeagueDetail";
+import { LeagueJoin } from "../screens/Leagues/LeagueJoin";
+import { Survivor } from "../screens/Survivor";
+import { SurvivorDetail } from "../screens/Survivor/SurvivorDetail";
 
 export const routes = [
   {
@@ -29,6 +37,26 @@ export const routes = [
     path: "/aboutme",
     component: AboutMe,
   },
+  {
+    path: "/leaderboard",
+    component: Leaderboard,
+  },
+  {
+    path: "/u/:username",
+    component: PublicProfile,
+  },
+  {
+    path: "/t/:ticket_id",
+    component: PublicTicket,
+  },
+  {
+    path: "/survivor",
+    component: Survivor,
+  },
+  {
+    path: "/survivor/:id",
+    component: SurvivorDetail,
+  },
 ];
 
 export const protectedRoutes = [
@@ -43,5 +71,17 @@ export const protectedRoutes = [
   {
     path: "/poker",
     component: Poker,
+  },
+  {
+    path: "/leagues",
+    component: Leagues,
+  },
+  {
+    path: "/leagues/:id",
+    component: LeagueDetail,
+  },
+  {
+    path: "/leagues/join/:code",
+    component: LeagueJoin,
   },
 ];

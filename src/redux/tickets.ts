@@ -1,4 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
+import { BET_MODE } from "../consts/social";
 import { RootState } from "./../store";
 
 export interface Bet {
@@ -11,15 +12,31 @@ export interface Bet {
   won?: boolean;
   prevOdd?: number;
 }
+/** Contesto in cui verrà giocata la schedina: saldo globale, una lega o un torneo survivor. */
+export interface BetContext {
+  mode: BET_MODE;
+  contextId?: number;
+  label: string;
+  /** quota minima richiesta (survivor) */
+  minOdd?: number;
+}
+
+export const GLOBAL_CONTEXT: BetContext = {
+  mode: BET_MODE.GLOBAL,
+  label: "Global balance",
+};
+
 export interface Ticket {
   ticket: Bet[];
   multiplier?: number;
+  context: BetContext;
 
   isLoading?: boolean;
 }
 
 const initialStateBoll: Ticket = {
   ticket: [],
+  context: GLOBAL_CONTEXT,
 };
 
 const ticketSlice = createSlice({
@@ -66,6 +83,9 @@ const ticketSlice = createSlice({
         1
       );
     },
+    setBetContext(state, action: { payload: BetContext }) {
+      state.context = action.payload;
+    },
     setWholeTicket(state, action) {
       state.ticket = action.payload;
       state.multiplier = action.payload.reduce(
@@ -84,6 +104,7 @@ export const {
     removeBetFromTicket,
     updateTicketOdds,
     setWholeTicket,
+    setBetContext,
   },
   reducer: ticketReducer,
 } = ticketSlice;

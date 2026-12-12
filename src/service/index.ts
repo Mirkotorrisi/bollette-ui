@@ -58,7 +58,9 @@ export const fetchBetList = async (
 export const submitCheckout = async (
   betImport: number,
   ticket: Bet[],
-  multiplier: number
+  multiplier: number,
+  mode?: string,
+  context_id?: number
 ) => {
   const res = await getAxiosInstance().request({
     method: "post",
@@ -67,6 +69,8 @@ export const submitCheckout = async (
       betImport,
       ticket,
       multiplier,
+      mode,
+      context_id,
     },
   });
   return res.data;

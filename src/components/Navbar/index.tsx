@@ -3,8 +3,11 @@ import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { useTheme } from "../../hooks/useTheme";
 import useWindowDimensions from "../../hooks/useWindowDimensions";
-import { logOut, selectUser } from "../../redux/user";
+import { logOut, selectUser, updateAccountSum } from "../../redux/user";
 import { useAppDispatch } from "../../store";
+import { DAILY_BONUS_THRESHOLD } from "../../consts/social";
+import { showModal } from "../../redux/modals";
+import { claimDailyBonus } from "../../service/social";
 import "./index.scss";
 
 export const NavBar = () => {
@@ -14,6 +17,21 @@ export const NavBar = () => {
   const { width } = useWindowDimensions();
   const handleLogOut = () => {
     dispatch(logOut());
+  };
+  const canClaimBonus = !!user.id && Number(user.account_sum) < DAILY_BONUS_THRESHOLD;
+  const handleBonus = async () => {
+    try {
+      const res = await claimDailyBonus();
+      dispatch(updateAccountSum(res.account_sum));
+      dispatch(
+        showModal({
+          title: "Daily bonus",
+          account_sum: res.account_sum,
+        })
+      );
+    } catch {
+      // l'errore è già mostrato dall'interceptor axios
+    }
   };
 
   const { isLight, switchTheme } = useTheme();
@@ -47,6 +65,25 @@ export const NavBar = () => {
                       {user?.username} | {user?.account_sum} $
                     </Link>
                   </li>
+                  {canClaimBonus && (
+                    <li className="navbar__item">
+                      <button
+                        className="navbar__item__link navbar__bonus block p-4 lg:inline-block lg:mt-0 mr-4"
+                        onClick={handleBonus}
+                        title="Low balance: claim your daily bonus"
+                      >
+                        <i className="fas fa-gift"></i> Daily bonus
+                      </button>
+                    </li>
+                  )}
+                  <li className="navbar__item">
+                    <Link
+                      to="/leagues"
+                      className="navbar__item__link block p-4 lg:inline-block lg:mt-0 mr-4"
+                    >
+                      Leagues
+                    </Link>
+                  </li>
 
                   <li className="navbar__item">
                     <button
@@ -77,6 +114,22 @@ export const NavBar = () => {
                   </li>
                 </>
               )}
+              <li className="navbar__item">
+                <Link
+                  to="/leaderboard"
+                  className="navbar__item__link block p-4 lg:inline-block lg:mt-0 mr-4"
+                >
+                  Leaderboard
+                </Link>
+              </li>
+              <li className="navbar__item">
+                <Link
+                  to="/survivor"
+                  className="navbar__item__link block p-4 lg:inline-block lg:mt-0 mr-4"
+                >
+                  Survivor
+                </Link>
+              </li>
               <li className="navbar__item">
                 <Link
                   to="/slot"

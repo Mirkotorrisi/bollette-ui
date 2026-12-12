@@ -9,6 +9,10 @@ interface Modal {
   account_sum?: number;
   error?: string;
   status?: number;
+  /** contesto della giocata (lega/survivor) e relativo saldo */
+  context_label?: string;
+  balance?: number | null;
+  mode?: string;
 }
 
 const initialStateModal: Modal = {
@@ -27,6 +31,9 @@ const modalSlice = createSlice({
       state.maxWin = action.payload.maxWin;
       state.ticket_id = action.payload.ticket_id;
       state.title = action.payload.title;
+      state.context_label = action.payload.context_label;
+      state.balance = action.payload.balance;
+      state.mode = action.payload.mode;
     },
     hideModal(state) {
       state.show = false;

@@ -44,3 +44,8 @@
   font-size: 1.2em;
   transform: rotate(-60deg) translateY(-0.2em) translateX(-0.2em);
 }
+
+.navbar__bonus {
+  color: var(--primary-accent);
+  animation: superglow 2s infinite;
+}

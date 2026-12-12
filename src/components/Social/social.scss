@@ -1,0 +1,218 @@
+.social {
+  &__title {
+    font-size: 2.5em;
+    color: var(--primary-accent);
+    font-weight: var(--bold);
+    line-height: 1.1;
+  }
+  &__subtitle {
+    font-size: 1.3em;
+    font-weight: var(--bold);
+    color: var(--primary-accent);
+  }
+  &__muted {
+    color: var(--grey-100);
+  }
+  &__card {
+    background-color: var(--grey-400);
+    border-radius: 10px;
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.164);
+    backdrop-filter: blur(50px);
+  }
+  &__grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+  &__stat {
+    background: linear-gradient(
+      to right bottom,
+      var(--primary-accent-300),
+      var(--primary-accent-200)
+    );
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    &__label {
+      font-size: 0.8em;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--grey-100);
+      font-weight: var(--bold);
+    }
+    &__value {
+      font-size: 1.6em;
+      font-weight: var(--bolder);
+      color: var(--font-primary);
+      &--positive {
+        color: var(--green);
+      }
+      &--negative {
+        color: var(--red);
+      }
+    }
+  }
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--primary-accent);
+    color: var(--primary-accent);
+    font-weight: var(--bold);
+    white-space: nowrap;
+  }
+  &__tag {
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.75em;
+    font-weight: var(--bold);
+    background-color: var(--primary-accent);
+    color: var(--secondary-accent);
+    &--outline {
+      background: transparent;
+      border: 1px solid var(--primary-accent);
+      color: var(--primary-accent);
+    }
+    &--won {
+      background-color: var(--green);
+    }
+    &--lost {
+      background-color: var(--red);
+    }
+    &--ongoing {
+      background-color: var(--grey-100);
+    }
+    &--eliminated {
+      background-color: var(--red);
+    }
+    &--active {
+      background-color: var(--green);
+    }
+  }
+  &__button {
+    border-radius: 10px;
+    font-weight: var(--bold);
+    padding: 0.5rem 1rem;
+    background-color: var(--primary-accent);
+    color: var(--secondary-accent);
+    border: 1px solid var(--primary-accent);
+    cursor: pointer;
+    &:hover {
+      background-color: var(--primary-accent-100);
+    }
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    &--ghost {
+      background: transparent;
+      color: var(--primary-accent);
+    }
+  }
+  &__input {
+    border-radius: 10px;
+    border: 1px solid var(--font-primary);
+    color: #000000;
+    background: #ffffff;
+    padding: 0.5rem 0.75rem;
+  }
+  &__table {
+    width: 100%;
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.164);
+    background: linear-gradient(
+      to right bottom,
+      var(--primary-accent-300),
+      var(--primary-accent-200)
+    );
+    font-weight: var(--bold);
+    border-radius: 10px;
+    overflow: hidden;
+    th {
+      color: var(--primary-accent);
+      text-align: left;
+      padding: 0.5rem 1rem;
+    }
+    td {
+      padding: 0.4rem 1rem;
+    }
+    tr.social__table__me {
+      background-color: var(--primary-accent-400);
+    }
+    tr.social__table__row:nth-child(even) {
+      background-color: var(--primary-accent-400);
+    }
+  }
+  &__link {
+    color: var(--primary-accent);
+    font-weight: var(--bold);
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+  &__code {
+    font-family: monospace;
+    font-size: 1.4em;
+    letter-spacing: 0.2em;
+    padding: 0.3rem 0.8rem;
+    border-radius: 10px;
+    background-color: var(--primary-accent-400);
+    color: var(--primary-accent);
+    font-weight: var(--bolder);
+  }
+  &__hidden {
+    opacity: 0.7;
+    font-style: italic;
+  }
+}
+
+.ticket-card {
+  border-radius: 10px;
+  box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.233);
+  background-color: var(--primary-accent-400);
+  backdrop-filter: blur(5px);
+  overflow: hidden;
+  &__head {
+    background-color: var(--grey-200);
+    font-weight: var(--bold);
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.75rem;
+    padding: 0.35rem 1rem;
+    font-weight: var(--bold);
+    align-items: center;
+    border-bottom: 1px solid var(--primary-accent-300);
+  }
+  &__teams {
+    display: flex;
+    flex-direction: column;
+    small {
+      color: var(--grey-100);
+      font-weight: normal;
+    }
+  }
+  &__foot {
+    background-color: var(--primary-accent-100);
+    color: var(--secondary-accent);
+    font-weight: var(--bold);
+    padding: 0.5rem 1rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.25rem;
+    small {
+      display: block;
+      opacity: 0.85;
+      font-size: 0.75em;
+      text-transform: uppercase;
+    }
+  }
+}

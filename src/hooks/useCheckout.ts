@@ -8,7 +8,7 @@ import { useAppDispatch } from "../store";
 
 const useCheckout = () => {
   const dispatch = useAppDispatch();
-  const { ticket, multiplier } = useSelector(selectTicket);
+  const { ticket, multiplier, context } = useSelector(selectTicket);
   const [showTotalContainer, setShowTotalContainer] = useState(false);
   const [sum, setSum] = useState(2);
   const [oddsChanged, setOddsChanged] = useState(false);
@@ -19,18 +19,25 @@ const useCheckout = () => {
       ...bet,
       prevOdd: undefined,
     }));
-    const res = await submitCheckout(sum, ticketWithoutPrevOdds, multiplier);
+    const res = await submitCheckout(
+      sum,
+      ticketWithoutPrevOdds,
+      multiplier,
+      context.mode,
+      context.contextId
+    );
     if (res.updatedTicket) {
       setOddsChanged(true);
       dispatch(updateTicketOdds(res.updatedTicket));
+      return;
     }
-    if (res.account_sum) {
+    if (res.ticket_id) {
       dispatch(clearTicket());
-      dispatch(updateAccountSum(res.account_sum));
+      if (res.account_sum != null) dispatch(updateAccountSum(res.account_sum));
       dispatch(showModal(res));
       setOddsChanged(false);
     }
-  }, [dispatch, sum, ticket, multiplier]);
+  }, [dispatch, sum, ticket, multiplier, context]);
 
   return {
     ticket,
@@ -42,6 +49,7 @@ const useCheckout = () => {
     setOddsChanged,
     handleSubmit,
     multiplier,
+    context,
   };
 };
 

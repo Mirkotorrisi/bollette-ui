@@ -10,7 +10,18 @@ const Modal = () => {
   const modal = useSelector(selectModal);
   const dispatch = useAppDispatch();
   const navigation = useNavigate();
-  const { error, status, show, title, maxWin, ticket_id, account_sum } = modal;
+  const {
+    error,
+    status,
+    show,
+    title,
+    maxWin,
+    ticket_id,
+    account_sum,
+    context_label,
+    balance,
+    mode,
+  } = modal;
 
   const closeModal = (e: { stopPropagation: () => void }) => {
     if (status === 401) {
@@ -34,8 +45,17 @@ const Modal = () => {
             </h4>
           )}
 
-          {maxWin && (
+          {context_label && (
+            <p className="modal__paragraph mt-12 mx-auto">
+              {mode === "SURVIVOR" ? "Survivor pick for" : "Played in league"}:{" "}
+              <b>{context_label}</b>
+            </p>
+          )}
+          {maxWin && mode !== "SURVIVOR" && (
             <p className="modal__paragraph mt-12 mx-auto">Max win: {maxWin}$</p>
+          )}
+          {balance != null && mode === "LEAGUE" && (
+            <p className="modal__paragraph mx-auto">League balance: {balance}$</p>
           )}
           {ticket_id && (
             <p className="modal__paragraph mx-auto">Ticket id: {ticket_id}</p>

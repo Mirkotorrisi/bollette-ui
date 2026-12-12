@@ -122,3 +122,28 @@
   color: var(--gre-100y);
   text-decoration: line-through;
 }
+
+.checkout__context {
+  &__label {
+    font-weight: var(--bold);
+    color: var(--primary-accent);
+  }
+  &__select {
+    border-radius: 10px;
+    border: 1px solid var(--primary-accent);
+    background-color: var(--background);
+    color: var(--font-primary);
+    font-weight: var(--bold);
+  }
+}
+.checkout__survivor-hint {
+  font-size: 0.9em;
+  color: var(--grey-100);
+}
+.checkout__footer__submit--full {
+  border-radius: 10px;
+}
+.checkout__footer__submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

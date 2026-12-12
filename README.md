@@ -34,3 +34,14 @@ Tech Stack:
 - TypeScript
 - Tailwind
 - Scss
+
+Social & gamification routes:
+
+- **/leaderboard** global leaderboard (net profit / yield, weekly / monthly / all time)
+- **/u/:username** public tipster profile (stats, badges, last settled tickets), shareable without login
+- **/t/:ticket_id** public single ticket (share link from the tickets page)
+- **/leagues** (auth) my private leagues, create / join by code; **/leagues/:id** standings + feed; **/leagues/join/:code** invite landing
+- **/survivor** tournaments list + create; **/survivor/:id** rounds, players, picks
+
+The checkout has a "Play in" selector: global balance, one of your active leagues, or a survivor tournament you are still alive in.
+The navbar shows a "Daily bonus" button when the global balance drops below 10 credits.
