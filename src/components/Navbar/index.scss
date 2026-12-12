@@ -1,51 +1,389 @@
-.navbar {
-  background-color: var(--primary-accent-200);
-  backdrop-filter: blur(5px);
-  transition: 0.25s ease-in;
-  &__item {
-    background: rgba(53, 53, 53, 0);
-    background: linear-gradient(0deg, var(--background) 50%, transparent 50%);
-    text-shadow: 3px 2px 3px rgba(53, 53, 53, 0.2);
-    background-size: 400% 400%;
-    transition: 0.25s ease-in;
-    font-weight: var(--bolder);
-    white-space: nowrap;
-    &__link {
-      color: var(--font-primary);
-      text-decoration: none;
-      transition: 0.25s ease-in;
+/* The app's header, in the landing's system: a 72px white bar on a hairline, the stack mark and the name
+   in the display face, plain words with a line that draws under them, one pill action at the right.
+   One <nav> tree at every size: a native popover when the row does not fit, an inline row when it does
+   (script adds .is-wide). Without script the header keeps the collapsed layout. */
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  block-size: var(--nav-h);
+  background: var(--background);
+  color: var(--ink);
+  border-block-end: 1px solid var(--line);
+  font-family: var(--font-display);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    block-size: 100%;
+    max-inline-size: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gut);
+
+    /* keep the row's natural width measurable */
+    > * {
+      flex-shrink: 0;
+      white-space: nowrap;
     }
+  }
+
+  &.is-measuring * {
+    transition: none !important;
+  }
+}
+
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 22px/1 var(--font-display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+
+  .mark {
+    inline-size: 22px;
+    block-size: 22px;
+    fill: var(--accent);
+    flex: none;
+  }
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  block-size: 100%;
+  /* collapsed: the menu button stands last, 12px after the pill at the right line */
+  .site-header:not(.is-wide) & {
+    flex: none;
+    order: 3;
+  }
+}
+
+/* the menu button takes the secondary button's look on a 44px tap area */
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  anchor-name: --menu-button;
+
+  svg {
+    inline-size: 20px;
+    block-size: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  &:hover {
+    background: color-mix(in oklab, var(--ink) 6%, transparent);
+  }
+}
+
+/* collapsed: the list is a popover under the menu button */
+.site-menu {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  gap: 2px;
+  position: fixed;
+  inset: auto;
+  /* browsers without anchor() keep this offset, about the bar's height */
+  inset-block-start: calc(var(--nav-h) - 8px);
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: var(--gut);
+  inline-size: min(80dvw, 20rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 6rem);
+  margin-block-start: 8px;
+  overflow: auto;
+  background: var(--background);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.35);
+
+  &::backdrop {
+    background: transparent;
+  }
+
+  li {
+    display: contents;
+  }
+
+  a,
+  button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    inline-size: 100%;
+    min-block-size: 44px;
+    padding-inline: 12px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+    font: 500 17px/1 var(--font-display);
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+
     &:hover {
-      background-position: 0% 100%;
-      .navbar__item__link {
-        color: var(--primary-accent);
+      background: color-mix(in oklab, var(--ink) 6%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    svg {
+      inline-size: 18px;
+      block-size: 18px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  /* the current page: a short accent bar at the left, not colour alone */
+  [aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: 12px;
+    inline-size: 3px;
+    border-radius: 3px;
+    background: var(--accent);
+  }
+
+  &__bonus {
+    color: var(--accent);
+  }
+}
+
+/* the open popover lays its rows out; closed it stays display: none (the UA rule) */
+.site-menu[popover]:is(:popover-open, .\:popover-open) {
+  display: grid;
+}
+
+/* without the native pseudo-class (polyfill), hide closed popovers until the polyfill marks them */
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* inline: the same list sits in the bar as a row of words */
+.site-header.is-wide {
+  .menu-button {
+    display: none;
+  }
+
+  .site-menu {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    inline-size: auto;
+    max-inline-size: none;
+    block-size: auto;
+    max-block-size: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+
+    &::backdrop {
+      display: none;
+    }
+
+    a,
+    button {
+      inline-size: auto;
+      block-size: 36px;
+      min-block-size: 0;
+      padding-inline: 12px;
+      border-radius: 8px;
+      font-size: 15px;
+
+      &:hover {
+        background: none;
       }
+
+      /* a 2px line draws under the word from the left on hover and focus and leaves to the right */
+      &::after {
+        content: "";
+        position: absolute;
+        inset-inline: 12px;
+        inset-block-end: -2px;
+        block-size: 2px;
+        border-radius: 2px;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.18s ease;
+        pointer-events: none;
+      }
+
+      &:hover::after,
+      &:focus-visible::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
+    }
+
+    [aria-current="page"]::before {
+      inset-inline: 12px;
+      inset-block-start: auto;
+      inset-block-end: -2px;
+      inline-size: auto;
+      block-size: 2px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
+    [aria-current="page"]::after {
+      display: none;
+    }
+
+    .site-menu__theme-text {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .site-menu__theme {
+      padding-inline: 8px;
     }
   }
 }
 
-.logo {
+/* the one action at the right: a pill, the landing's primary button */
+.site-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-inline-start: auto;
+
+  .site-header:not(.is-wide) & {
+    order: 2;
+  }
+
+  &__name {
+    font-weight: 500;
+  }
+
+  &__sum {
+    color: var(--muted);
+  }
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  block-size: 40px;
+  padding-inline: 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--action-ink);
+  font: 500 15px/1 var(--font-display);
   text-decoration: none;
-  color: var(--primary-accent);
-  font-weight: 1100;
-  font-size: 1.5em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+
+  &:hover {
+    background: color-mix(in oklab, var(--accent) 86%, var(--ink));
+  }
+
+  &:active {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  &--tonal {
+    background: color-mix(in oklab, var(--ink) 8%, var(--background));
+    color: var(--ink);
+
+    &:hover {
+      background: color-mix(in oklab, var(--ink) 14%, var(--background));
+    }
+  }
 }
 
-.fa-sticky-note {
-  color: var(--font-primary);
+@media (max-width: 639px) {
+  .site-logo {
+    font-size: 20px;
+  }
 
-  position: absolute;
-  z-index: -1;
-  font-size: 1.5em;
-  top: 0;
-  transform: rotate(-150deg) translateX(0.8em) translateY(-0.5em);
-}
-.fas.fa-sticky-note {
-  font-size: 1.2em;
-  transform: rotate(-60deg) translateY(-0.2em) translateX(-0.2em);
+  .site-header__inner {
+    gap: 12px;
+  }
+
+  .pill {
+    padding-inline: 14px;
+    font-size: 14px;
+  }
 }
 
-.navbar__bonus {
-  color: var(--primary-accent);
-  animation: superglow 2s infinite;
+@media (forced-colors: active) {
+  .site-menu [aria-current="page"]::before {
+    background: CanvasText;
+  }
+
+  .pill {
+    border-color: ButtonText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-menu a,
+  .site-menu button,
+  .pill {
+    transition: none;
+  }
 }

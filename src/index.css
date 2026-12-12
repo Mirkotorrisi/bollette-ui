@@ -1,10 +1,19 @@
 @import "tailwindcss";
 
-@use url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800;1,200;1,300;1,600&display=swap");
-
 :root {
-  --bolder: 900;
   --bolder: 700;
+  /* the shell's system (the landing's tokens): type, ink, lines, the one accent, the container */
+  --font-display: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ink: #232323;
+  --muted: #686868;
+  --surface: #f3f3f3;
+  --line: rgb(0 0 0 / 0.1);
+  --line-strong: rgb(0 0 0 / 0.2);
+  --accent: #ff5100;
+  --action-ink: #111111;
+  --nav-h: 72px;
+  --gut: 80px;
+  --container: 1440px;
   --background: #ffffff;
   --primary-accent: #ff5100;
   --primary-accent-100: #ff5100a3;
@@ -22,6 +31,11 @@
 }
 [data-theme="dark"] {
   --bolder: 700;
+  --ink: #f0f0f0;
+  --muted: #a4a4a4;
+  --surface: #1e1e1e;
+  --line: rgb(255 255 255 / 0.12);
+  --line-strong: rgb(255 255 255 / 0.28);
   --background: #121212;
   --primary-accent: #ff8e00;
   --primary-accent-100: #ff8c00d7;
@@ -38,11 +52,21 @@
   --font-primary: #f0f0f0;
 }
 
+@media (max-width: 1023px) {
+  :root {
+    --gut: 48px;
+  }
+}
+@media (max-width: 639px) {
+  :root {
+    --nav-h: 56px;
+    --gut: 24px;
+  }
+}
+
 body {
   margin: 0;
-  font-family: Nunito, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
-    "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif;
+  font-family: var(--font-display);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
